@@ -4,38 +4,44 @@
 using namespace std;
 
 double calculateTotal(double score1, double score2, double score3) {
-    // TODO: Return the sum of the three scores.
-    return 0.0;
+    return score1 + score2 + score3;                         // Adds all scores together
 }
 
 double calculateAverage(double total, int count) {
-    // TODO:
-    // If count is less than or equal to 0, return 0.0.
-    // Otherwise, return total divided by count.
-    return 0.0;
+    if (count <= 0) {
+        return 0.0;
+    }
+
+    return total / count;                                     // Divides the total score by how many scores there was
 }
 
 char determineLetterGrade(double average) {
-    // TODO:
-    // Return 'A' for averages 90 or higher.
-    // Return 'B' for averages 80 or higher.
-    // Return 'C' for averages 70 or higher.
-    // Return 'D' for averages 60 or higher.
-    // Return 'F' otherwise.
-    return 'F';
+    if (average >= 90.0) {                                    // Letter grades are given based on score average
+        return 'A';
+    } else if (average >= 80.0) {
+        return 'B';
+    } else if (average >= 70.0) {
+        return 'C';
+    } else if (average >= 60.0) {
+        return 'D';
+    } else {
+    return 'F'; }
 }
 
 bool isPassing(double average) {
-    // TODO: Return true when average is 70 or higher.
-    return false;
+    return average >= 70.0;                                     // Passing if score average is greater than 69
 }
 
 bool isValidScore(double score) {
-    // TODO: Return true when score is between 0 and 100, inclusive.
-    return false;
+    return score >= 0.0 && score <= 100.0;                      // Score cannot be a negative number or be greater than 100
 }
 
-void printGradeReport(double total, double average, char letterGrade, bool passing) {
+void printGradeReport(
+    double total,
+    double average,
+    char letterGrade,
+    bool passing
+) {
     cout << endl;
     cout << "Grade Report" << endl;
     cout << "Total: " << total << endl;
